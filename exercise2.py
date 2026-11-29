@@ -35,10 +35,22 @@ class SAES_CBC:
             plaintext (bytes): plaintext to be encrypted
         Returns:
             bytes: the ciphertext
+
         '''
+
         ciphertext = b''
-        #TODO: Your code should go here
+
+        previous = self.iv
+        for i in range(0, len(plaintext), 2):
+            block = plaintext[i:i+2]
+            xor_operation = strxor(block, previous)
+            out= self.block_cipher.encrypt(xor_operation)
+            ciphertext += out
+            previous = out
+        
         return ciphertext
+
+        
 
     def decrypt(self, ciphertext: bytes) -> bytes:
         '''
@@ -49,8 +61,17 @@ class SAES_CBC:
         Returns:
             bytes: the plaintext
         '''
+        previous = self.iv
         plaintext = b''
         #TODO: Your code should go here
+        for i in range(0, len(ciphertext),2):
+            block = ciphertext[i:i+2]
+            decrypted_block = self.block_cipher.decrypt(block)
+            out = strxor(decrypted_block, previous)
+            plaintext += out
+            previous = block
+
+
         return plaintext
 
 if __name__ == '__main__':

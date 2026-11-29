@@ -1,5 +1,5 @@
 from typing import Tuple
-
+import os
 class VernamCipher:
     """
     The Vernam cipher has a structure similar to that of a stream cipher.
@@ -30,8 +30,8 @@ class VernamCipher:
             Tuple[bytes,bytes]: The ciphertext and key
         """
         # TODO: REPLACE WITH YOUR IMPLEMENTATION
-        ciphertext = b""
-        key = b""
+        key = os.urandom(len(plaintext))
+        ciphertext = bytes(p ^ k for p, k in zip(plaintext, key))
         return (ciphertext, key)
 
     def decrypt(self,ciphertext: bytes) -> bytes:
@@ -49,7 +49,7 @@ class VernamCipher:
             bytes: The plaintext
         """
         # TODO: REPLACE WITH YOUR IMPLEMENTATION
-        plaintext = b""
+        plaintext = bytes(c ^ k for c, k in zip(ciphertext, self.key))        
         return plaintext
 
 def main():
